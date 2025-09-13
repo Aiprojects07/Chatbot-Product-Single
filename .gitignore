@@ -46,3 +46,6 @@ logs/
 *.tmp
 *.temp
 *.code-workspace
+
+# Streamlit local secrets (do not commit API keys)
+.streamlit/secrets.toml
