@@ -7,10 +7,7 @@ import streamlit as st
 PROJECT_ROOT = Path(__file__).resolve().parent
 CORE_DIR = PROJECT_ROOT / "Qna chatbot"
 sys.path.append(str(CORE_DIR))
-
-from core.single_product import (
-    answer_with_custom_memory,
-)
+ 
 
 # --- Helpers ---
 REQUIRED_SECRETS = [
@@ -45,6 +42,12 @@ def check_required_keys():
 st.set_page_config(page_title="Single Product Chatbot", page_icon="💄", layout="centered")
 
 ensure_env_from_secrets()
+
+# Import AFTER secrets are loaded so env vars exist for core initialization
+from core.single_product import (
+    answer_with_custom_memory,
+)
+
 missing = check_required_keys()
 
 st.title("Glossier Generation G – Jam Chatbot")
